@@ -22,7 +22,7 @@ final class JwtTokenCodec implements TokenCodec
      * @throws JsonException
      */
     #[Override]
-    public function encode(mixed $data, Timestamp $expire): string
+    public function encode(mixed $data, Timestamp|int $expire): string
     {
         if (!is_array($data)) {
             throw new RuntimeException('JWT only supports array');
@@ -35,7 +35,7 @@ final class JwtTokenCodec implements TokenCodec
 
         $data['nbf'] = time();
         $data['iat'] = time();
-        $data['exp'] = $expire->value;
+        $data['exp'] = $expire;
 
         $partial = $this->urlEncode($this->jsonEncode($header))
             . '.' . $this->urlEncode($this->jsonEncode($data));

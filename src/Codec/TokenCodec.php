@@ -8,7 +8,12 @@ use LesValueObject\Number\Int\Date\Timestamp;
 
 interface TokenCodec
 {
-    public function encode(mixed $data, Timestamp $expire): string;
+    /**
+     * @todo drop support for timestamp
+     *
+     * @param Timestamp|int $expire timestamp when it expires
+     */
+    public function encode(mixed $data, Timestamp|int $expire): string;
 
     public function decode(string $token): mixed;
 }
