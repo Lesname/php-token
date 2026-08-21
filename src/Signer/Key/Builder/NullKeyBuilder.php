@@ -10,6 +10,9 @@ use LesToken\Signer\Key\NullKey;
 
 final class NullKeyBuilder implements KeyBuilder
 {
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function build(array $config): Key
     {

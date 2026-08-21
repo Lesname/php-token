@@ -8,6 +8,9 @@ use Override;
 
 abstract class AbstractSigner implements Signer
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(protected readonly string $algorithm)
     {}
 
