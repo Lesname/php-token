@@ -13,13 +13,22 @@ use LesValueObject\Number\Int\Date\Timestamp;
 use RuntimeException;
 use Throwable;
 
+/**
+ * @psalm-mutable
+ */
 final class JwtTokenCodec implements TokenCodec
 {
-    public function __construct(private readonly Signer $signer)
-    {}
+    /**
+     * @psalm-mutation-free
+     */
+    public function __construct(
+        private readonly Signer $signer,
+    ) {}
 
     /**
      * @throws JsonException
+     *
+     * @psalm-impure
      */
     #[Override]
     public function encode(mixed $data, Timestamp|int $expire): string
@@ -47,6 +56,8 @@ final class JwtTokenCodec implements TokenCodec
     /**
      * @throws InvalidFormat
      * @throws InvalidSignature
+     *
+     * @psalm-impure
      */
     #[Override]
     public function decode(string $token): mixed
@@ -118,22 +129,32 @@ final class JwtTokenCodec implements TokenCodec
 
     /**
      * @throws JsonException
+     *
+     * @psalm-pure
      */
     private function jsonEncode(mixed $input): string
     {
+        // @phpstan-ignore possiblyImpure.functionCall
         return json_encode($input, flags: JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
     }
 
     /**
      * @throws JsonException
+     *
+     * @psalm-pure
      */
     private function jsonDecode(string $input): mixed
     {
+        // @phpstan-ignore possiblyImpure.functionCall
         return json_decode($input, true, flags: JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * @psalm-pure
+     */
     private function urlEncode(string $input): string
     {
+        // @phpstan-ignore possiblyImpure.functionCall
         return str_replace(
             ['+', '/', '='],
             ['-', '_', ''],
@@ -141,6 +162,9 @@ final class JwtTokenCodec implements TokenCodec
         );
     }
 
+    /**
+     * @psalm-pure
+     */
     private function urlDecode(string $input): string
     {
         $modulo = strlen($input) % 4;
@@ -148,6 +172,7 @@ final class JwtTokenCodec implements TokenCodec
             ? str_repeat('=', 4 - $modulo)
             : '';
 
+        // @phpstan-ignore possiblyImpure.functionCall
         $input = str_replace(
             ['-', '_'],
             ['+', '/'],
@@ -163,6 +188,9 @@ final class JwtTokenCodec implements TokenCodec
         return $decoded;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     private function getAlgorithName(): string
     {
         $algorithm = match ($this->signer->getEncryptionName()) {

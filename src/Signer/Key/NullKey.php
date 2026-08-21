@@ -11,6 +11,9 @@ use RuntimeException;
  */
 final class NullKey implements Key
 {
+    /**
+     * @psalm-pure
+     */
     public function __toString(): string
     {
         throw new RuntimeException();

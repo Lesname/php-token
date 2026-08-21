@@ -10,6 +10,9 @@ use LesToken\Signer\Key\Key;
 
 final class RsaSigner extends AbstractSigner
 {
+    /**
+     * @psalm-mutation-free
+     */
     public function __construct(
         private readonly Key $keyPrivate,
         private readonly Key $keyPublic,
@@ -40,6 +43,9 @@ final class RsaSigner extends AbstractSigner
         return $signature;
     }
 
+    /**
+     * @psalm-mutation-free
+     */
     #[Override]
     public function verify(string $data, string $signature): bool
     {
@@ -51,6 +57,9 @@ final class RsaSigner extends AbstractSigner
         ) === 1;
     }
 
+    /**
+     * @psalm-pure
+     */
     #[Override]
     public function getEncryptionName(): string
     {

@@ -7,15 +7,18 @@ namespace LesToken\Signer\Key;
 use RuntimeException;
 
 /**
- * @psalm-immutable
+ * @psalm-mutable
  */
 final class FileKey implements Key
 {
+    /**
+     * @psalm-pure
+     */
     public function __construct(private readonly string $file)
     {}
 
     /**
-     * @psalm-suppress ImpureFunctionCall
+     * @psalm-impure
      */
     public function __toString(): string
     {
