@@ -6,10 +6,10 @@ namespace LesToken\Codec;
 
 use Override;
 use JsonException;
+use Time\Duration;
 use LesToken\Codec\Exception\InvalidFormat;
 use LesToken\Codec\Exception\InvalidSignature;
 use LesToken\Signer\Signer;
-use LesValueObject\Number\Int\Date\Timestamp;
 use RuntimeException;
 use Throwable;
 
@@ -31,7 +31,7 @@ final class JwtTokenCodec implements TokenCodec
      * @psalm-impure
      */
     #[Override]
-    public function encode(mixed $data, Timestamp|int $expire): string
+    public function encode(mixed $data, Duration $expires): string
     {
         if (!is_array($data)) {
             throw new RuntimeException('JWT only supports array');
@@ -42,9 +42,11 @@ final class JwtTokenCodec implements TokenCodec
             'typ' => 'JWT',
         ];
 
-        $data['nbf'] = time();
-        $data['iat'] = time();
-        $data['exp'] = $expire;
+        $now = time();
+
+        $data['nbf'] = $now;
+        $data['iat'] = $now;
+        $data['exp'] = $now + $expires->seconds;
 
         $partial = $this->urlEncode($this->jsonEncode($header))
             . '.' . $this->urlEncode($this->jsonEncode($data));
