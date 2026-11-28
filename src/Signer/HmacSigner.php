@@ -20,7 +20,7 @@ final class HmacSigner extends AbstractSigner
     }
 
     /**
-     * @psalm-mutation-free
+     * @psalm-impure
      */
     #[Override]
     public function sign(string $data): string
@@ -29,7 +29,7 @@ final class HmacSigner extends AbstractSigner
     }
 
     /**
-     * @psalm-mutation-free
+     * @psalm-impure
      */
     #[Override]
     public function verify(string $data, string $signature): bool

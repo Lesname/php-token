@@ -154,7 +154,6 @@ final class JwtTokenCodec implements TokenCodec
      */
     private function urlEncode(string $input): string
     {
-        // @phpstan-ignore possiblyImpure.functionCall
         return str_replace(
             ['+', '/', '='],
             ['-', '_', ''],
@@ -172,7 +171,6 @@ final class JwtTokenCodec implements TokenCodec
             ? str_repeat('=', 4 - $modulo)
             : '';
 
-        // @phpstan-ignore possiblyImpure.functionCall
         $input = str_replace(
             ['-', '_'],
             ['+', '/'],

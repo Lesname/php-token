@@ -14,6 +14,9 @@ abstract class AbstractSigner implements Signer
     public function __construct(protected readonly string $algorithm)
     {}
 
+    /**
+     * @psalm-capabilities read-props
+     */
     #[Override]
     public function getAlgorithm(): string
     {
