@@ -8,6 +8,8 @@ use LesToken\Codec\TokenCodec;
 
 /**
  * @psalm-mutable
+ *
+ * @deprecated
  */
 interface TokenCodevBuilder
 {

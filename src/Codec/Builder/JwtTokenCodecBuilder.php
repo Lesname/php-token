@@ -10,6 +10,9 @@ use LesToken\Signer\SignerHelper;
 use LesToken\Codec\JwtTokenCodec;
 use Symfony\Component\Clock\NativeClock;
 
+/**
+ * @deprecated
+ */
 final class JwtTokenCodecBuilder implements TokenCodevBuilder
 {
     /**

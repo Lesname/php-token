@@ -6,6 +6,9 @@ namespace LesToken\Codec;
 
 use LesToken\Codec\Builder\TokenCodevBuilder;
 
+/**
+ * @deprecated will be dropped
+ */
 final class TokenCodecHelper
 {
     /**
