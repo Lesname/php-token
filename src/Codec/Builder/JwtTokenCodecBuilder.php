@@ -8,6 +8,7 @@ use Override;
 use LesToken\Codec\TokenCodec;
 use LesToken\Signer\SignerHelper;
 use LesToken\Codec\JwtTokenCodec;
+use Symfony\Component\Clock\NativeClock;
 
 final class JwtTokenCodecBuilder implements TokenCodevBuilder
 {
@@ -20,6 +21,6 @@ final class JwtTokenCodecBuilder implements TokenCodevBuilder
         assert(is_array($config['signer']));
         $signer = SignerHelper::fromConfig($config['signer']);
 
-        return new JwtTokenCodec($signer);
+        return new JwtTokenCodec(new NativeClock(), $signer);
     }
 }

@@ -4,7 +4,10 @@
   "require": {
     "php": "^8.6.0",
 
-    "ext-openssl": "*"
+    "ext-openssl": "*",
+
+    "psr/clock": "^1.0",
+    "symfony/clock": "^8.2"
   },
   "require-dev": {
     "psr/container": "^2.0.2",

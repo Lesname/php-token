@@ -7,6 +7,7 @@ namespace LesToken\Codec;
 use Override;
 use JsonException;
 use Time\Duration;
+use Psr\Clock\ClockInterface;
 use LesToken\Codec\Exception\InvalidFormat;
 use LesToken\Codec\Exception\InvalidSignature;
 use LesToken\Signer\Signer;
@@ -22,6 +23,7 @@ final class JwtTokenCodec implements TokenCodec
      * @psalm-mutation-free
      */
     public function __construct(
+        private readonly ClockInterface $clock,
         private readonly Signer $signer,
     ) {}
 
@@ -42,7 +44,7 @@ final class JwtTokenCodec implements TokenCodec
             'typ' => 'JWT',
         ];
 
-        $now = time();
+        $now = $this->clock->now()->getTimestamp();
 
         $data['nbf'] = $now;
         $data['iat'] = $now;
