@@ -22,6 +22,8 @@ final class ConfigProvider
             'dependencies' => [
                 'factories' => [
                     Codec\TokenCodec::class => Codec\TokenCodecFactory::class,
+
+                    Codec\JwtTokenCodec::class => Codec\JwtTokenCodecFactory::class,
                 ],
             ],
         ];
