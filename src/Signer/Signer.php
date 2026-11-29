@@ -20,12 +20,12 @@ interface Signer
     public function verify(string $data, string $signature): bool;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function getEncryptionName(): string;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function getAlgorithm(): string;
 }

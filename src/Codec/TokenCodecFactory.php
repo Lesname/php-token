@@ -6,6 +6,9 @@ namespace LesToken\Codec;
 
 use Psr\Container\ContainerInterface;
 
+/**
+ * @deprecated will be dropped
+ */
 final class TokenCodecFactory
 {
     public function __invoke(ContainerInterface $container): TokenCodec
