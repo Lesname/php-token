@@ -13,6 +13,7 @@ final class JwtTokenCodecFactory
     public function __invoke(ContainerInterface $container): JwtTokenCodec
     {
         $clock = $container->get(ClockInterface::class);
+        assert($clock instanceof ClockInterface);
 
         $config = $container->get('config');
         assert(is_array($config));

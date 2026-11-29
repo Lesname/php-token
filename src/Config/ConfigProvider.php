@@ -21,6 +21,7 @@ final class ConfigProvider
         return [
             'dependencies' => [
                 'factories' => [
+                    // @phpstan-ignore classConstant.deprecatedClass
                     Codec\TokenCodec::class => Codec\TokenCodecFactory::class,
 
                     Codec\JwtTokenCodec::class => Codec\JwtTokenCodecFactory::class,

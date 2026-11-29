@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.24.0@a04057e888a9dbe29d4f9213b78385d56dc4f37a">
+  <file src="src/Codec/Builder/JwtTokenCodecBuilder.php">
+    <DeprecatedInterface>
+      <code><![CDATA[JwtTokenCodecBuilder]]></code>
+    </DeprecatedInterface>
+  </file>
+  <file src="src/Codec/JwtTokenCodecFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Codec/TokenCodecFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[TokenCodecHelper::fromConfig($config[TokenCodec::class])]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Config/ConfigProvider.php">
+    <DeprecatedClass>
+      <code><![CDATA[Codec\TokenCodecFactory::class]]></code>
+    </DeprecatedClass>
+  </file>
+</files>
