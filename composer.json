@@ -6,8 +6,8 @@
 
     "ext-openssl": "*",
 
-    "psr/clock": "^1.0",
-    "symfony/clock": "^8.2"
+    "psr/clock": "^1.0.0",
+    "symfony/clock": "^8.2.0"
   },
   "require-dev": {
     "psr/container": "^2.0.2",
