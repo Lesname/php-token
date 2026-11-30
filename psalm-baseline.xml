@@ -4,6 +4,9 @@
     <DeprecatedInterface>
       <code><![CDATA[JwtTokenCodecBuilder]]></code>
     </DeprecatedInterface>
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Codec/JwtTokenCodecFactory.php">
     <RedundantCondition>
