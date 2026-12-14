@@ -149,7 +149,6 @@ final class JwtTokenCodec implements TokenCodec
      */
     private function jsonDecode(string $input): mixed
     {
-        // @phpstan-ignore possiblyImpure.functionCall
         return json_decode($input, true, flags: JSON_THROW_ON_ERROR);
     }
 
