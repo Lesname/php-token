@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesToken\Signer;
 
+use NoDiscard;
 use LesToken\Signer\Builder\SignerBuilder;
 
 final class SignerHelper
@@ -11,6 +12,7 @@ final class SignerHelper
     /**
      * @param array<mixed> $config
      */
+    #[NoDiscard]
     public static function fromConfig(array $config): Signer
     {
         assert(is_string($config['builder']));

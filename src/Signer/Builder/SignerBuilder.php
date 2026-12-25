@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesToken\Signer\Builder;
 
+use NoDiscard;
 use LesToken\Signer\Signer;
 
 /**
@@ -16,5 +17,6 @@ interface SignerBuilder
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function build(array $config): Signer;
 }

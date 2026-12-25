@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesToken\Signer;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use LesToken\Signer\Key\Key;
 
@@ -25,6 +26,7 @@ final class RsaSigner extends AbstractSigner
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function sign(string $data): string
     {
         $success = openssl_sign(
@@ -50,6 +52,7 @@ final class RsaSigner extends AbstractSigner
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function verify(string $data, string $signature): bool
     {
         return openssl_verify(
@@ -64,6 +67,7 @@ final class RsaSigner extends AbstractSigner
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function getEncryptionName(): string
     {
         return 'rsa';

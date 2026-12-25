@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesToken\Codec\Builder;
 
 use Override;
+use NoDiscard;
 use Psr\Clock\ClockInterface;
 use LesToken\Codec\TokenCodec;
 use LesToken\Signer\SignerHelper;
@@ -23,6 +24,7 @@ final class JwtTokenCodecBuilder implements TokenCodevBuilder, TokenCodecBuilder
      * @deprecated
      */
     #[Override]
+    #[NoDiscard]
     public function build(array $config): TokenCodec
     {
         assert(is_array($config['signer']));
@@ -38,6 +40,7 @@ final class JwtTokenCodecBuilder implements TokenCodevBuilder, TokenCodecBuilder
      * @throws ContainerExceptionInterface
      */
     #[Override]
+    #[NoDiscard]
     public function make(ContainerInterface $container, array $config): TokenCodec
     {
         $clock = $container->get(ClockInterface::class);
