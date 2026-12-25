@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesToken\Codec;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use Time\Duration;
 use Psr\Clock\ClockInterface;
@@ -33,6 +34,7 @@ final class JwtTokenCodec implements TokenCodec
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function encode(mixed $data, Duration $expires): string
     {
         if (!is_array($data)) {
@@ -64,6 +66,7 @@ final class JwtTokenCodec implements TokenCodec
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function decode(string $token): mixed
     {
         if (preg_match('#^([a-zA-Z\d_-]+)\.([a-zA-Z\d_-]+)\.([a-zA-Z\d_-]+)$#', $token, $matches) !== 1) {
@@ -136,6 +139,7 @@ final class JwtTokenCodec implements TokenCodec
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function jsonEncode(mixed $input): string
     {
         // @phpstan-ignore possiblyImpure.functionCall
@@ -147,9 +151,9 @@ final class JwtTokenCodec implements TokenCodec
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     private function jsonDecode(string $input): mixed
     {
-        // @phpstan-ignore possiblyImpure.functionCall
         return json_decode($input, true, flags: JSON_THROW_ON_ERROR);
     }
 
@@ -168,6 +172,7 @@ final class JwtTokenCodec implements TokenCodec
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     private function urlDecode(string $input): string
     {
         $modulo = strlen($input) % 4;
@@ -193,6 +198,7 @@ final class JwtTokenCodec implements TokenCodec
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function getAlgorithName(): string
     {
         $algorithm = match ($this->signer->getEncryptionName()) {

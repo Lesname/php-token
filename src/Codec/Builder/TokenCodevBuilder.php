@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesToken\Codec\Builder;
 
+use NoDiscard;
 use LesToken\Codec\TokenCodec;
 
 /**
@@ -18,5 +19,6 @@ interface TokenCodevBuilder
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function build(array $config): TokenCodec;
 }

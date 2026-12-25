@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesToken\Signer;
 
 use Override;
+use NoDiscard;
 use LesToken\Signer\Key\Key;
 
 final class HmacSigner extends AbstractSigner
@@ -23,6 +24,7 @@ final class HmacSigner extends AbstractSigner
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function sign(string $data): string
     {
         return hash_hmac($this->getAlgorithm(), $data, (string)$this->key, true);
@@ -32,6 +34,7 @@ final class HmacSigner extends AbstractSigner
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function verify(string $data, string $signature): bool
     {
         return hash_equals($this->sign($data), $signature);
@@ -41,6 +44,7 @@ final class HmacSigner extends AbstractSigner
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function getEncryptionName(): string
     {
         return 'hmac';

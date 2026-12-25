@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesToken\Signer\Key\Builder;
 
+use NoDiscard;
 use LesToken\Signer\Key\Key;
 
 /**
@@ -16,5 +17,6 @@ interface KeyBuilder
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function build(array $config): Key;
 }

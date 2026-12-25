@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesToken\Signer\Key;
 
+use NoDiscard;
 use RuntimeException;
 
 /**
@@ -20,6 +21,7 @@ final class FileKey implements Key
     /**
      * @psalm-impure
      */
+    #[NoDiscard]
     public function __toString(): string
     {
         if (!file_exists($this->file)) {
